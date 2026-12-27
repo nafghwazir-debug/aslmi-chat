@@ -5,8 +5,12 @@ workflows:
     environment:
       flutter: stable
     scripts:
-      - name: Create Android project files
-        script: flutter create --org com.aslmi .
+      - name: Backup google-services.json
+        script: cp android/app/google-services.json /tmp/google-services.json
+      - name: Create Android project
+        script: flutter create --org come.aslmi --project-name cahat --platforms=android .
+      - name: Restore google-services.json
+        script: cp /tmp/google-services.json android/app/google-services.json
       - name: Get Flutter packages
         script: flutter pub get
       - name: Build APK
