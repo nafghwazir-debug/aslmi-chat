@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "287372324821",
+    "project_id": "nafgh-wazir-371d5",
+    "storage_bucket": "nafgh-wazir-371d5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:287372324821:android:37798384a52f2c3cf8d75c",
+        "android_client_info": {
+          "package_name": "come.aslmi.cahat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgIabraz7PWUZDscGPPYi5oqvgB-hWxqI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
