@@ -11,19 +11,24 @@ workflows:
         script: flutter create --org come.aslmi --project-name cahat --platforms=android .
       - name: Restore google-services.json
         script: cp /tmp/google-services.json android/app/google-services.json
-      - name: Fix Android SDK and Zego Namespace
+      - name: Fix Zego jcenter and SDK
         script: |
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/g' android/app/build.gradle* || true
           sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 21/g' android/app/build.gradle* || true
           cat << 'EOF' >> android/build.gradle*
+          allprojects {
+              repositories {
+                  google()
+                  mavenCentral()
+                  maven { url 'https://zego.im' }
+                  maven { url 'https://jitpack.io' }
+              }
+          }
           subprojects {
-              afterEvaluate { project ->
-                  if (project.hasProperty('android')) {
-                      project.android {
-                          if (namespace == null) {
-                              namespace project.group
-                          }
-                      }
+              buildscript {
+                  repositories {
+                      google()
+                      mavenCentral()
                   }
               }
           }
@@ -34,4 +39,3 @@ workflows:
         script: flutter build apk --debug
     artifacts:
       - build/**/outputs/**/*.apk
-
