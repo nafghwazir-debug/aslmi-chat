@@ -14,7 +14,7 @@ workflows:
       - name: Upgrade packages and fix Gradle
         script: |
           flutter pub get
-          sed -i 's/jcenter()/mavenCentral()/g' ~/.pub-cache/hosted/pub.dev/zego_zim-*/android/build.gradle || true
+          find ~/.pub-cache/hosted/pub.dev/zego_zim-* -name "build.gradle" -exec sed -i '' 's/jcenter()/mavenCentral()/g' {} +
       - name: Build APK
         script: flutter build apk --debug
     artifacts:
