@@ -13,7 +13,6 @@ dependencies:
   firebase_auth: ^5.3.1
   cloud_firestore: ^5.4.4
   zego_uikit_prebuilt_call: ^4.16.0
-  zego_uikit_signaling_plugin: ^2.8.0
 
 flutter:
   uses-material-design: true
