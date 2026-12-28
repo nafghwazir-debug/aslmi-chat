@@ -14,10 +14,8 @@ workflows:
       - name: Upgrade packages and fix Gradle
         script: |
           flutter pub get
-          find ~/.pub-cache/hosted/pub.dev/ -name "build.gradle*" -exec sed -i '' 's/jcenter()/mavenCentral()/g' {} +
-          find ~/.pub-cache/hosted/pub.dev/ -name "build.gradle*" -exec sed -i '' 's/compileSdkVersion [0-9]*/compileSdkVersion 37/g' {} +
-          find ~/.pub-cache/hosted/pub.dev/ -name "build.gradle*" -exec sed -i '' 's/compileSdk = [0-9]*/compileSdk = 37/g' {} +
-          find ~/.pub-cache/hosted/pub.dev/ -name "build.gradle*" -exec sed -i '' 's/compileSdk [0-9]*/compileSdk 37/g' {} +
+          find ~/.pub-cache/hosted/pub.dev/zego_zim-* -name "build.gradle" -exec sed -i '' 's/jcenter()/mavenCentral()/g' {} +
+          find ~/.pub-cache/hosted/pub.dev/zego_express_engine-* -name "build.gradle" -exec sed -i '' 's/compileSdkVersion 31/compileSdkVersion 37/g' {} +
           sed -i '' 's/compileSdk = flutter.compileSdkVersion/compileSdk = 37/g' android/app/build.gradle.kts || sed -i '' 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 37/g' android/app/build.gradle || true
       - name: Build APK
         script: flutter build apk --debug
