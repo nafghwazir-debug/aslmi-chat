@@ -8,7 +8,15 @@ workflows:
       - name: Backup google-services.json
         script: cp android/app/google-services.json /tmp/google-services.json || cp google-services.json /tmp/google-services.json || true
       - name: Create Android project
-        script: flutter create --org com.aslmi .
+        script: |
+          PKG=$(grep -o '"package_name": *"[^"]*"' /tmp/google-services.json | head -n 1 | cut -d'"' -f4)
+          if [ -z "$PKG" ]; then
+            flutter create --org com.aslmi .
+          else
+            ORG=$(echo "$PKG" | rev | cut -d'.' -f2- | rev)
+            NAME=$(echo "$PKG" | rev | cut -d'.' -f1 | rev)
+            flutter create --org "$ORG" --project-name "$NAME" .
+          fi
       - name: Restore google-services.json and setup Firebase
         script: |
           cp /tmp/google-services.json android/app/google-services.json || true
@@ -29,4 +37,3 @@ workflows:
         script: flutter build apk --debug
     artifacts:
       - build/**/outputs/**/*.apk
-      
